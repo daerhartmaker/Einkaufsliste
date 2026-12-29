@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="de">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f5ee"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="./manifest.json"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="stylesheet" href="./style.css">
+<title>Einkaufsliste</title></head>
+<body><main>
+<header><div class="brand"><div class="brand-icon" aria-hidden="true">✓</div><div><h1>Einkaufsliste</h1><p>Alles in der richtigen Reihenfolge.</p></div></div><button id="theme" class="icon-button" aria-label="Farbschema wechseln" title="Farbschema wechseln">☾</button></header>
+<section class="overview" aria-label="Einkaufsfortschritt"><div><div class="eyebrow">DEIN EINKAUF</div><strong id="remaining">0 offen</strong></div><div class="ratio" id="ratio">0 / 0</div><div class="track"><div id="bar"></div></div></section>
+<div class="tabs" role="group" aria-label="Ansicht"><button id="tab-list" aria-pressed="true">Liste</button><button id="tab-import" aria-pressed="false">Importieren</button></div>
+<section id="list-view">
+<form id="quick"><label class="sr" for="quick-name">Artikel hinzufügen</label><input id="quick-name" placeholder="Artikel hinzufügen …" autocomplete="off" required><button class="primary" type="submit" aria-label="Artikel hinzufügen">+</button></form>
+<div class="toolbar"><button id="hide" class="subtle" aria-pressed="false">Erledigte ausblenden</button><button id="clear" class="subtle">Erledigte löschen</button></div>
+<div id="groups"></div>
+<button id="reset" class="subtle danger" hidden>Gesamte Liste löschen</button>
+</section>
+<section id="import-view" hidden>
+<div class="panel"><h2>Deine Zutaten importieren</h2><p>Kopiere deine Einkaufsliste oder Zutatenliste hier hinein. Mengen und Einheiten bleiben erhalten. Am besten eine Zutat pro Zeile.</p>
+<label for="source" class="sr">Zutatenliste</label><textarea id="source" rows="9" placeholder="2 Äpfel&#10;500 g Kartoffeln&#10;3 Semmeln&#10;1 l Milch&#10;200 g Schinken&#10;Geschirrspültabs"></textarea>
+<div class="import-options"><label><input type="radio" name="mode" value="append" checked> Zur Liste hinzufügen</label><label><input type="radio" name="mode" value="replace"> Liste ersetzen</label></div>
+<button class="primary wide" id="import-button">Importieren &amp; sortieren</button></div>
+<div class="panel tip"><h3>Automatische Zuordnung</h3><p>Die App erkennt viele übliche Lebensmittel und Haushaltsartikel, auch österreichische Begriffe. Unbekannte Artikel landen unter Sonstiges. Du kannst jede Zuordnung korrigieren.</p></div>
+</section>
+<p id="status" role="status" aria-live="polite"></p>
+<footer>Nur auf diesem Gerät gespeichert · offline nutzbar</footer>
+</main><script src="./classify.js"></script><script src="./app.js"></script></body></html>
